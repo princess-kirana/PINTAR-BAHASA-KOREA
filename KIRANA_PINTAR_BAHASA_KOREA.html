@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kirana Pintar Bahasa Korea</title><style>
+:root{--bg:#eaf6fd;--c:#fff;--t:#17324d;--b:#1873b8;--r:#d63447;--l:#bfe0f5;color-scheme:light dark;--f:16px}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1b27;--c:#172a3b;--t:#e8f2fa;--b:#2b87c9;--l:#2d4a63}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:var(--f)/1.5 system-ui,sans-serif;padding-bottom:80px}
+header{background:var(--b);color:#fff;padding:12px;border-bottom:5px solid var(--r);text-align:center;font-weight:700}
+main{max-width:640px;margin:auto;padding:12px}h2{margin:6px 0}
+.c{background:var(--c);border:2px solid var(--l);border-radius:14px;padding:12px;margin:10px 0}
+button,select,input,textarea{font:inherit;border-radius:12px;border:2px solid var(--l);background:var(--c);color:var(--t);padding:10px;min-height:46px}
+button{font-weight:600}.p{background:var(--b);color:#fff;border-color:var(--b)}.red{background:var(--r);color:#fff;border-color:var(--r)}
+input,textarea,select,.w{width:100%}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.h{font-size:1.7em}.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:2px solid var(--l)}nav button{flex:1;border:0;border-radius:0;font-size:.75em;padding:6px 0}
+canvas{width:220px;height:220px;border:2px dashed var(--b);border-radius:12px;touch-action:none;background:#fff;display:block;margin:auto}
+</style></head><body><header>🌸 KIRANA PINTAR · Belajar Bahasa Korea 🇰🇷</header><main id="m"></main><nav id="n"></nav><script>
+const P=s=>s.split(';').map(x=>x.split('='));
+const KAT={
+"Salam & perkenalan":"안녕하세요=halo;안녕히 가세요=selamat jalan;감사합니다=terima kasih;죄송합니다=maaf;네=ya;아니요=tidak;반갑습니다=senang bertemu;이름=nama;저=saya",
+"Angka":"영=nol;일=satu;이=dua;삼=tiga;사=empat;오=lima;육=enam;칠=tujuh;팔=delapan;구=sembilan;십=sepuluh;백=seratus;천=seribu;만=sepuluh ribu;하나=satu (hitungan);둘=dua (hitungan)",
+"Waktu & tanggal":"오늘=hari ini;내일=besok;어제=kemarin;아침=pagi;점심=siang;저녁=sore;밤=malam;시간=waktu;월요일=Senin;금요일=Jumat;일요일=Minggu",
+"Keluarga":"가족=keluarga;아버지=ayah;어머니=ibu;남편=suami;아내=istri;아들=anak laki-laki;딸=anak perempuan;동생=adik",
+"Makanan & minuman":"밥=nasi;물=air;김치=kimchi;고기=daging;생선=ikan;닭고기=daging ayam;돼지고기=daging babi;커피=kopi;우유=susu;과일=buah",
+"Rumah":"집=rumah;방=kamar;부엌=dapur;화장실=toilet;문=pintu;창문=jendela;열쇠=kunci",
+"Sekolah":"학교=sekolah;학생=murid;선생님=guru;책=buku;연필=pensil;공부=belajar;시험=ujian",
+"Pekerjaan":"일=pekerjaan;회사=perusahaan;공장=pabrik;사장님=bos;반장님=mandor;직원=karyawan;월급=gaji;야근=lembur malam",
+"Peralatan kerja":"망치=palu;톱=gergaji;드릴=bor;못=paku;나사=sekrup;드라이버=obeng;줄자=meteran;장갑=sarung tangan;안전모=helm pengaman",
+"Furniture & kayu":"가구=furnitur;나무=kayu;목재=bahan kayu;의자=kursi;책상=meja tulis;침대=tempat tidur;옷장=lemari pakaian;접착제=lem;사포=amplas;페인트=cat",
+"Transportasi":"버스=bus;지하철=kereta bawah tanah;택시=taksi;기차=kereta;비행기=pesawat;공항=bandara;자전거=sepeda",
+"Rumah sakit":"병원=rumah sakit;의사=dokter;약=obat;약국=apotek;아파요=sakit;열=demam;기침=batuk;머리=kepala;배=perut",
+"Belanja":"가게=toko;시장=pasar;돈=uang;가격=harga;얼마예요=berapa harganya;비싸요=mahal;싸요=murah;카드=kartu",
+"Kata kerja":"가다=pergi;오다=datang;먹다=makan;마시다=minum;자다=tidur;일하다=bekerja;보다=melihat;듣다=mendengar;말하다=berbicara;만들다=membuat;자르다=memotong",
+"Kata sifat":"크다=besar;작다=kecil;좋다=bagus;나쁘다=buruk;덥다=panas (cuaca);춥다=dingin;빠르다=cepat;느리다=lambat;위험하다=berbahaya",
+"Sehari-hari":"괜찮아요=tidak apa-apa;몰라요=tidak tahu;알겠습니다=baik, mengerti;잠시만요=tunggu sebentar;어디=di mana;뭐=apa;왜=mengapa;언제=kapan;빨리=cepat-cepat;천천히=pelan-pelan"};
+const DLG={
+"Memperkenalkan diri":"안녕하세요=Halo;저는 부디입니다=Saya Budi;인도네시아에서 왔어요=Saya datang dari Indonesia",
+"Berkenalan":"만나서 반갑습니다=Senang bertemu Anda;저도 반가워요=Saya juga senang;잘 부탁드립니다=Mohon bantuannya",
+"Nama & umur":"이름이 뭐예요?=Siapa nama Anda?;제 이름은 시티예요=Nama saya Siti;몇 살이에요?=Umur berapa?;스물다섯 살이에요=25 tahun",
+"Alamat":"어디에 살아요?=Tinggal di mana?;안산에 살아요=Saya tinggal di Ansan",
+"Di tempat kerja":"이거 어떻게 해요?=Bagaimana mengerjakan ini?;이렇게 하세요=Lakukan seperti ini;알겠습니다=Baik",
+"Dengan atasan":"사장님, 다 했습니다=Pak, sudah selesai;수고했어요=Kerja bagus;먼저 들어가겠습니다=Saya pulang duluan",
+"Meminta izin":"화장실에 가도 돼요?=Boleh ke toilet?;네, 다녀오세요=Ya, silakan",
+"Meminta bantuan":"도와주세요=Tolong bantu saya;무슨 일이에요?=Ada apa?;이게 너무 무거워요=Ini terlalu berat",
+"Berbelanja":"이거 얼마예요?=Ini berapa?;만 원이에요=10.000 won;좀 깎아 주세요=Tolong kurangi harganya",
+"Memesan makanan":"주문할게요=Saya mau pesan;비빔밥 하나 주세요=Satu bibimbap;돼지고기 빼 주세요=Tolong tanpa daging babi",
+"Bertanya arah":"지하철역이 어디예요?=Di mana stasiun?;오른쪽으로 가세요=Ke kanan;왼쪽에 있어요=Ada di kiri",
+"Di bandara":"여권 보여 주세요=Tunjukkan paspor;여기 있습니다=Ini dia;일하러 왔어요=Saya datang untuk bekerja",
+"Di asrama":"제 방이 어디예요?=Di mana kamar saya?;조용히 해 주세요=Mohon tenang",
+"Saat sakit":"머리가 아파요=Kepala saya sakit;열이 있어요=Saya demam;병원에 가야 해요=Saya harus ke RS"};
+const KERJA={
+"Kosakata kerja":"출근=masuk kerja;퇴근=pulang kerja;작업=pengerjaan;불량=produk cacat;기계=mesin",
+"Perintah atasan":"이리 와=Kemari;빨리 하세요=Cepat kerjakan;다시 하세요=Ulangi;그만하세요=Berhenti;정리하세요=Rapikan",
+"Keselamatan":"조심하세요!=Hati-hati!;위험해요!=Bahaya!;멈춰!=Berhenti!;손 조심=Awas tangan;안전모를 쓰세요=Pakai helm",
+"Alat kerja":"공구=perkakas;렌치=kunci pas;펜치=tang;사다리=tangga",
+"Instruksi":"전원을 켜세요=Nyalakan daya;전원을 끄세요=Matikan daya;여기에 놓으세요=Taruh di sini;확인하세요=Periksa",
+"Jam & istirahat":"몇 시에 시작해요?=Mulai jam berapa?;쉬는 시간=jam istirahat;점심시간=jam makan siang;잔업=lembur",
+"Izin tidak masuk":"오늘 아파서 못 가요=Hari ini sakit, tidak bisa datang;내일 쉬어도 돼요?=Boleh libur besok?",
+"Melapor masalah":"기계가 고장 났어요=Mesin rusak;다쳤어요=Saya terluka;문제가 있어요=Ada masalah",
+"Minta penjelasan":"다시 말해 주세요=Tolong ulangi;천천히 말해 주세요=Bicara pelan;보여 주세요=Tolong tunjukkan",
+"Rekan kerja":"같이 해요=Ayo kerjakan bersama;수고하셨습니다=Terima kasih atas kerja kerasnya",
+"Pabrik":"포장하세요=Kemas;조립=perakitan;검사=inspeksi;창고=gudang",
+"Kayu & furnitur":"나무를 자르세요=Potong kayunya;사포질하세요=Amplas;치수를 재세요=Ukur dimensinya;본드를 바르세요=Oleskan lem",
+"Pengelasan":"용접=pengelasan;용접봉=kawat las;보안면을 쓰세요=Pakai kedok las;불꽃 조심=Awas percikan",
+"Pertanian":"농장=lahan tani;씨를 뿌리세요=Tabur benih;물을 주세요=Siram;수확=panen",
+"Peternakan":"돼지=babi;소=sapi;닭=ayam;사료를 주세요=Beri pakan;축사 청소=bersihkan kandang",
+"Perikanan":"배=kapal;그물=jaring;그물을 당기세요=Tarik jaring;구명조끼를 입으세요=Pakai jaket pelampung",
+"Konstruksi":"공사장=lokasi proyek;시멘트=semen;벽돌=bata;철근=besi beton;안전띠를 매세요=Pasang sabuk pengaman"};
+const GR=[["Susunan kalimat","Korea: Subjek + Objek + Kata kerja. Predikat selalu di akhir.","저는 밥을 먹어요=Saya makan nasi"],
+["은/는 (topik)","은 setelah konsonan akhir, 는 setelah vokal.","저는 학생이에요=Saya murid;오늘은 더워요=Hari ini panas"],
+["이/가 (subjek)","이 setelah konsonan akhir, 가 setelah vokal.","비가 와요=Hujan turun;물이 있어요=Ada air"],
+["을/를 (objek)","을 setelah konsonan akhir, 를 setelah vokal.","빵을 먹어요=Makan roti;커피를 마셔요=Minum kopi"],
+["Bentuk sopan","Akhiran -아요/어요 sopan sehari-hari; -ㅂ니다/습니다 formal.","가요=Pergi;갑니다=Pergi (formal)"],
+["Kata kerja & sifat","Buang 다, tambahkan 아요 (vokal ㅏ/ㅗ) atau 어요 (lainnya). 하다 menjadi 해요.","먹다 → 먹어요=makan;좋다 → 좋아요=bagus;일하다 → 일해요=bekerja"],
+["Kalimat tanya","Susunan tetap, naikkan nada di akhir. Formal: -습니까?","밥 먹었어요?=Sudah makan?"],
+["Kalimat negatif","안 = tidak, 못 = tidak bisa.","안 가요=Tidak pergi;못 먹어요=Tidak bisa makan"],
+["Bentuk sekarang","-아요/어요 atau -고 있어요 (sedang).","일하고 있어요=Sedang bekerja"],
+["Bentuk lampau","-았어요/었어요; 하다 menjadi 했어요.","갔어요=Sudah pergi;먹었어요=Sudah makan"],
+["Masa depan","-(으)ㄹ 거예요.","갈 거예요=Akan pergi;먹을 거예요=Akan makan"]];
+const HG={"Konsonan dasar":"ㄱ=g/k=가방=tas;ㄴ=n=나무=pohon;ㄷ=d/t=다리=kaki;ㄹ=r/l=라면=ramen;ㅁ=m=물=air;ㅂ=b/p=밥=nasi;ㅅ=s=사과=apel;ㅇ=diam di awal, ng di akhir=아이=anak;ㅈ=j=집=rumah;ㅊ=ch=차=teh;ㅋ=k berembus=코=hidung;ㅌ=t berembus=토끼=kelinci;ㅍ=p berembus=포도=anggur;ㅎ=h=하늘=langit",
+"Konsonan ganda":"ㄲ=kk tegang=꽃=bunga;ㄸ=tt tegang=딸=anak perempuan;ㅃ=pp tegang=빵=roti;ㅆ=ss tegang=쌀=beras;ㅉ=jj tegang=짜다=asin",
+"Vokal dasar":"ㅏ=a=아빠=ayah;ㅑ=ya=야구=bisbol;ㅓ=o terbuka=어머니=ibu;ㅕ=yo terbuka=여자=wanita;ㅗ=o bulat=오이=timun;ㅛ=yo bulat=요리=masakan;ㅜ=u=우유=susu;ㅠ=yu=유리=kaca;ㅡ=eu (e pepet, bibir datar)=그림=gambar;ㅣ=i=이=gigi",
+"Vokal gabungan":"ㅐ=e terbuka=개=anjing;ㅒ=ye terbuka=얘기=cerita;ㅔ=e=게=kepiting;ㅖ=ye=예=ya;ㅘ=wa=과일=buah;ㅙ=we=왜=mengapa;ㅚ=we=회사=perusahaan;ㅝ=wo=원=won;ㅞ=we=웨딩=pernikahan;ㅟ=wi=귀=telinga;ㅢ=ui=의자=kursi"};
+const add=(o,v)=>v.trim().split('\n').forEach((s,i)=>o[Object.keys(o)[i]]+=';'+s);
+add(KAT,`
+안녕=hai (akrab);좋은 아침이에요=selamat pagi;잘 자요=selamat tidur;또 만나요=sampai jumpa;나라=negara;사람=orang;나이=umur
+여섯=enam (hitungan);일곱=tujuh (hitungan);여덟=delapan (hitungan);아홉=sembilan (hitungan);열=sepuluh (hitungan);이십=dua puluh;오십=lima puluh
+지금=sekarang;주말=akhir pekan;화요일=Selasa;수요일=Rabu;목요일=Kamis;토요일=Sabtu;올해=tahun ini;매일=setiap hari
+부모님=orang tua;할아버지=kakek;할머니=nenek;형=kakak laki-laki (dari pria);오빠=kakak laki-laki (dari wanita);언니=kakak perempuan (dari wanita);누나=kakak perempuan (dari pria)
+라면=mi instan;계란=telur;채소=sayur;소금=garam;설탕=gula;차=teh;국=sup;숟가락=sendok;젓가락=sumpit
+침실=kamar tidur;거실=ruang tamu;냉장고=kulkas;세탁기=mesin cuci;이불=selimut;베개=bantal;불=lampu atau api
+교실=ruang kelas;공책=buku tulis;가방=tas;질문=pertanyaan;대답=jawaban;한국어=bahasa Korea;숙제=PR
+근로자=pekerja;계약서=surat kontrak;휴가=cuti;동료=rekan kerja;기숙사=asrama;신분증=kartu identitas;급여 명세서=slip gaji
+칼=pisau;가위=gunting;삽=sekop;밧줄=tali;테이프=selotip;마스크=masker;안전화=sepatu pengaman;보안경=kacamata pelindung
+합판=tripleks;서랍=laci;선반=rak;경첩=engsel;대패=serut kayu;톱밥=serbuk gergaji;도면=gambar kerja;치수=ukuran
+오토바이=sepeda motor;트럭=truk;정류장=halte;역=stasiun;표=tiket;길=jalan;지게차=forklift
+간호사=perawat;감기=flu;상처=luka;주사=suntik;처방전=resep;응급실=UGD;보험=asuransi;허리=pinggang
+영수증=struk;할인=diskon;현금=uang tunai;봉투=kantong;옷=pakaian;신발=sepatu;환불=pengembalian uang
+읽다=membaca;쓰다=menulis;앉다=duduk;서다=berdiri;씻다=mencuci;열다=membuka;닫다=menutup;들다=mengangkat;옮기다=memindahkan
+많다=banyak;적다=sedikit;무겁다=berat;가볍다=ringan;길다=panjang;짧다=pendek;뜨겁다=panas (benda);깨끗하다=bersih;더럽다=kotor
+그리고=dan;하지만=tetapi;그래서=jadi;정말=sungguh;조금=sedikit saja;많이=banyak sekali;같이=bersama;다시=lagi`);
+add(DLG,`
+어느 나라 사람이에요?=Orang mana?;저는 인도네시아 사람이에요=Saya orang Indonesia
+한국에 언제 왔어요?=Kapan datang ke Korea?;지난달에 왔어요=Saya datang bulan lalu
+생일이 언제예요?=Kapan ulang tahunmu?;오월이에요=Bulan Mei
+주소가 뭐예요?=Apa alamatnya?;적어 주세요=Tolong tuliskan
+오늘 뭐 해요?=Hari ini mengerjakan apa?;포장 작업을 해요=Mengerjakan pengemasan
+드릴 말씀이 있습니다=Ada yang ingin saya sampaikan;뭔데요?=Apa itu?
+병원에 가도 될까요?=Bolehkah saya ke RS?;몇 시에 돌아와요?=Jam berapa kembali?
+이것 좀 들어 주세요=Tolong angkatkan ini;네, 도와줄게요=Ya, saya bantu
+카드 돼요?=Bisa pakai kartu?;영수증 주세요=Minta struknya
+안 맵게 해 주세요=Tolong jangan pedas;물 좀 주세요=Minta air
+여기에서 멀어요?=Jauh dari sini?;걸어서 십 분이에요=10 menit jalan kaki
+짐은 어디에서 찾아요?=Di mana ambil bagasi?;저쪽이에요=Di sebelah sana
+세탁기를 써도 돼요?=Boleh pakai mesin cuci?;청소는 누가 해요?=Siapa yang bersih-bersih?
+언제부터 아팠어요?=Sejak kapan sakit?;어제부터요=Sejak kemarin`);
+add(KERJA,`
+근무=dinas kerja;교대=ganti sif;주간=sif siang;야간=sif malam;생산=produksi
+이거 가져오세요=Bawa ini;따라 하세요=Ikuti saya;기다리세요=Tunggu;먼저 이것부터 하세요=Kerjakan ini dulu
+만지지 마세요=Jangan sentuh;들어가지 마세요=Jangan masuk;비상구=pintu darurat;소화기=alat pemadam;불이야!=Kebakaran!
+칼날=mata pisau;전선=kabel;충전기=pengisi daya;수레=gerobak
+시작하세요=Mulai;천천히 하세요=Kerjakan pelan-pelan;똑같이 만드세요=Buat sama persis;개수를 세세요=Hitung jumlahnya
+퇴근해도 돼요?=Boleh pulang?;오늘 잔업 있어요?=Hari ini ada lembur?;조금 쉬세요=Istirahat sebentar
+늦을 것 같아요=Sepertinya saya terlambat;병원에 다녀와야 해요=Saya harus ke RS
+재료가 없어요=Bahan habis;잘못 만들었어요=Saya salah membuat;손을 베었어요=Tangan saya tersayat
+무슨 뜻이에요?=Apa artinya?;한 번 더 보여 주세요=Tunjukkan sekali lagi
+점심 같이 먹어요=Ayo makan siang bersama;제가 도와줄까요?=Mau saya bantu?
+불량을 골라내세요=Pisahkan yang cacat;상자에 넣으세요=Masukkan ke kotak;기계를 멈추세요=Hentikan mesin
+나사를 조이세요=Kencangkan sekrup;못을 박으세요=Pasang paku;페인트를 칠하세요=Cat ini;톱날 조심=Awas mata gergaji
+여기를 용접하세요=Las bagian ini;환기하세요=Buka ventilasi;장갑을 끼세요=Pakai sarung tangan
+잡초를 뽑으세요=Cabut rumput liar;비료를 주세요=Beri pupuk;비닐하우스=rumah kaca plastik
+소독하세요=Semprot disinfektan;계란을 모으세요=Kumpulkan telur;똥을 치우세요=Bersihkan kotoran
+생선을 고르세요=Sortir ikan;얼음을 넣으세요=Masukkan es;배에 타세요=Naik ke kapal
+벽돌을 나르세요=Angkut bata;시멘트를 섞으세요=Aduk semen;아래를 조심하세요=Awas di bawah`);
+GR.push(["Partikel tempat: 에 / 에서","에 untuk tujuan atau keberadaan, 에서 untuk tempat kegiatan atau asal.","공장에 가요=Pergi ke pabrik;공장에서 일해요=Bekerja di pabrik;방에 있어요=Ada di kamar"],
+["Ingin: -고 싶어요","Tempel pada akar kata kerja.","쉬고 싶어요=Ingin istirahat;집에 가고 싶어요=Ingin pulang"],
+["Bisa: -(으)ㄹ 수 있어요","Tidak bisa: -(으)ㄹ 수 없어요.","할 수 있어요=Bisa melakukan;갈 수 없어요=Tidak bisa pergi"],
+["Harus: -아야/어야 해요","Untuk kewajiban.","안전모를 써야 해요=Harus pakai helm;일찍 일어나야 해요=Harus bangun pagi"],
+["Tolong: -아/어 주세요","Permintaan sopan.","도와 주세요=Tolong bantu;가르쳐 주세요=Tolong ajari;기다려 주세요=Tolong tunggu"],
+["Larangan: -지 마세요","Artinya jangan.","만지지 마세요=Jangan sentuh;담배를 피우지 마세요=Jangan merokok"],
+["Boleh: -아/어도 돼요?","Untuk meminta izin.","앉아도 돼요?=Boleh duduk?;먼저 가도 돼요?=Boleh pergi duluan?"],
+["Karena: -아서/어서","Menyatakan sebab.","아파서 못 가요=Tidak bisa pergi karena sakit;바빠서 늦었어요=Terlambat karena sibuk"],
+["Menghitung benda","개 untuk benda, 명 untuk orang, 시 untuk jam. 하나, 둘, 셋 menjadi 한, 두, 세.","한 개=satu buah;두 명=dua orang;세 시=jam tiga"]);
+const CH=[..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"],VW=[..."ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"],FN=["",..."ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"];
+const syl=(c,v,f=0)=>String.fromCharCode(44032+(c*21+v)*28+f);
+function rom(s){const L="g,kk,n,d,tt,r,m,b,pp,s,ss,,j,jj,ch,k,t,p,h".split(','),V="a,ae,ya,yae,eo,e,yeo,ye,o,wa,wae,oe,yo,u,wo,we,wi,yu,eu,ui,i".split(','),T=",k,k,k,n,n,n,t,l,k,m,l,l,l,p,l,m,p,p,t,t,ng,t,t,k,t,p,t".split(',');
+const M={1:',g',2:',kk',3:'k,s',4:',n',5:'n,j',6:',n',7:',d',8:',r',9:'l,g',10:'l,m',11:'l,b',15:',r',17:',b',18:'p,s',19:',s',20:',ss',22:',j',23:',ch',24:',k',25:',t',26:',p',27:','};
+let a=[...s].map(ch=>{let n=ch.charCodeAt()-44032;return n<0||n>11171?ch:[n/588|0,(n%588)/28|0,n%28]});
+let o=a.map(x=>typeof x=='string'?x:[L[x[0]],V[x[1]],T[x[2]]]);
+a.forEach((x,i)=>{let y=a[i+1];if(typeof x=='string'||!y||typeof y=='string')return;let f=x[2];
+if(y[0]==11&&M[f]){[o[i][2],o[i+1][0]]=M[f].split(',')}else if(y[0]==2||y[0]==6)o[i][2]={k:'ng',t:'n',p:'m'}[o[i][2]]||o[i][2];else if(y[0]==5&&o[i][2]=='l')o[i+1][0]='l'});
+return o.map(x=>Array.isArray(x)?x.join(''):x).join('')}
+let S={done:{},fav:{},known:{},hist:[],note:'',target:5,day:{},font:16,rate:.8,voice:'',last:'home',log:[]};
+try{Object.assign(S,JSON.parse(localStorage.kpk||'{}'))}catch(e){}
+const save=()=>{try{localStorage.kpk=JSON.stringify(S)}catch(e){}};
+const $=i=>document.getElementById(i),today=()=>new Date().toLocaleDateString('sv');
+const ALL=Object.entries(KAT).flatMap(([k,v])=>P(v).map(([h,a])=>({h,a,k})));
+const TOTAL=[HG,KAT,DLG,KERJA].reduce((n,o)=>n+Object.keys(o).length,GR.length);
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const voices=()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ko')):[];
+function say(t){if(!window.speechSynthesis)return alert('Browser tidak mendukung suara. Gunakan romanisasi.');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=+S.rate;let v=voices().find(v=>v.name==S.voice)||voices()[0];if(v)u.voice=v;speechSynthesis.speak(u)}
+const sb=h=>`<button data-k="${h}" onclick="say(this.dataset.k)">🔊</button>`;
+const item=(h,a)=>`<div class="c"><b class="h">${h}</b><br><i>${rom(h)}</i><br>${a}<div class="row">${sb(h)}<button data-k="${h}" onclick="fav(this)">${S.fav[h]?'⭐':'☆'}</button></div></div>`;
+function fav(b){let h=b.dataset.k,a=b.closest('.c').childNodes[4].textContent;S.fav[h]?delete S.fav[h]:S.fav[h]=a;b.textContent=S.fav[h]?'⭐':'☆';save()}
+const btn=(t,f,c='')=>`<button class="${c}" onclick="${f}">${t}</button>`;
+function teacher(c,h){return`<svg viewBox="0 0 100 100" width="90" aria-label="Guru"><circle cx="50" cy="45" r="${h?36:30}" fill="#2b2230"/><circle cx="50" cy="48" r="26" fill="#ffd9bd"/><path d="M23 45Q30 12 75 33L77 45Q55 42 45 30Q38 43 23 45" fill="#2b2230"/><circle cx="40" cy="50" r="3"/><circle cx="60" cy="50" r="3"/><path d="M41 61q9 8 18 0" stroke="#a33" stroke-width="3" fill="none"/><path d="M22 100q5-27 28-27t28 27" fill="${c}"/></svg>`}
+const MENU={home:'🏠 Beranda',hangul:'가 Hangul',kamus:'📖 Kamus',dialog:'💬 Percakapan',kerja:'🦺 Kerja di Korea',gram:'📐 Tata Bahasa',quiz:'📝 Kuis',dengar:'🎧 Dengar & Bicara',kartu:'🃏 Kartu Hafalan',progres:'📊 Progres',lain:'⚙️ Lainnya'};
+function go(p){S.last=p;if(p!='home')S.page=p;save();V_[p]();scrollTo(0,0)}
+const title=p=>`<h2>${MENU[p]}</h2>`;
+function lessons(p,obj){$('m').innerHTML=title(p)+Object.keys(obj).map(k=>btn((S.done[p+k]?'✅ ':'')+k,`lesson('${p}','${k}')`,'w')).join('')}
+function lesson(p,k){let src={hangul:HG,dialog:DLG,kerja:KERJA,kamus:KAT}[p];S.page=p;
+let body=p=='hangul'?P0(k):P(src[k]).map(x=>item(...x)).join('');
+$('m').innerHTML=btn('⬅ Kembali',`go('${p}')`)+`<h2>${k}</h2>`+body+mark(p+k,k);scrollTo(0,0)}
+const mark=(id,n)=>`<button class="p w" data-i="${id}" data-n="${n}" onclick="done(this)">${S.done[id]?'✅ Selesai':'Tandai selesai'}</button>`;
+function done(b){let i=b.dataset.i;if(!S.done[i]){S.done[i]=1;S.day[today()]=(S.day[today()]||0)+1;S.log.unshift(today()+' · '+b.dataset.n);save()}b.textContent='✅ Selesai'}
+function P0(k){return HG[k].split(';').map(x=>{let[j,u,w,a]=x.split('='),c=CH.indexOf(j),s=c>=0?syl(c,0):syl(11,VW.indexOf(j));return`<div class="c"><b class="h">${j}</b> dibaca <b>${u}</b><br>Contoh: ${w} (${rom(w)}) = ${a}<div class="row">${btn('🔊 '+s,`say('${s}')`)}${btn('🔊 '+w,`say('${w}')`)}${btn('✍️ Tulis',`draw('${j}')`)}</div></div>`}).join('')}
+function draw(j){$('m').innerHTML=btn('⬅ Kembali',"go('hangul')")+`<p>Jiplak huruf dengan jari. Urutan menulis: dari atas ke bawah, dari kiri ke kanan.</p><canvas id="cv" width="220" height="220"></canvas>`+btn('Hapus',`draw('${j}')`,'w');let c=$('cv'),x=c.getContext('2d'),on=0;x.font='170px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#ccc';x.fillText(j,110,115);x.lineWidth=8;x.lineCap='round';x.strokeStyle='#d63447';
+const xy=e=>{let r=c.getBoundingClientRect();return[(e.clientX-r.left)*220/r.width,(e.clientY-r.top)*220/r.height]};c.onpointerdown=e=>{on=1;x.beginPath();x.moveTo(...xy(e))};c.onpointermove=e=>{if(on){x.lineTo(...xy(e));x.stroke()}};c.onpointerup=c.onpointercancel=()=>on=0}
+const opt=(a,sel)=>a.map((t,i)=>`<option value="${i}" ${i==sel?'selected':''}>${t}</option>`).join('');
+function build(){let s=syl(+$('a').value,+$('b').value,+$('f').value);$('o').textContent=s+' = '+rom(s)}
+let Q;
+function quiz(type,cat){let pool=cat?ALL.filter(x=>x.k==cat):ALL,list;
+if(type=='huruf')list=mix(Object.values(HG).join(';').split(';').map(x=>x.split('='))).slice(0,10).map(x=>({q:x[0],a:x[1],o:Object.values(HG).join(';').split(';').map(y=>y.split('=')[1]),e:`Contoh: ${x[2]} = ${x[3]}`}));
+else if(type=='susun')list=mix(Object.values(DLG).join(';').split(';').map(x=>x.split('=')).filter(x=>x[0].includes(' '))).slice(0,5).map(([h,a])=>({q:'Susun: '+a,a:h,w:mix(h.split(' ')),e:rom(h)}));
+else if(type=='cakap')list=mix(Object.values(DLG).map(P)).slice(0,8).map(d=>({q:`A: ${d[0][0]} (${d[0][1]})<br>B: ____`,a:d[1][0],o:Object.values(DLG).map(x=>P(x)[1][0]),e:`Artinya: ${d[1][1]}`}));
+else list=mix(pool).slice(0,10).map(x=>{let rev=type=='terjemah';return{q:type=='dengar'?'Dengarkan, apa artinya?':rev?'Bahasa Koreanya "'+x.a+'"?':x.h,s:type=='dengar'?x.h:'',a:rev?x.h:x.a,o:ALL.map(y=>rev?y.h:y.a),e:`${x.h} (${rom(x.h)}) = ${x.a}`}});
+Q={list,i:0,n:0,name:cat?'Ujian '+cat:type};ask()}
+function ask(){let q=Q.list[Q.i];if(!q){let v=Math.round(Q.n/Q.list.length*100);S.hist.unshift(`${today()} · ${Q.name}: ${v} (${Q.n}/${Q.list.length} benar)`);save();$('m').innerHTML=`<div class="c"><h2>Nilai ${v}</h2>${Q.n} dari ${Q.list.length} benar</div>`+btn('Kuis lain',"go('quiz')",'p w');return}
+Q.pick=[];Q.lock=0;Q.c=q.w||mix([q.a,...mix([...new Set(q.o)].filter(x=>x!=q.a)).slice(0,3)]);
+$('m').innerHTML=`<p>Soal ${Q.i+1}/${Q.list.length}</p><div class="c"><b>${q.q}</b> ${q.s?sb(q.s)+'<br><small>Tanpa suara Korea? Baca: '+rom(q.s)+'</small>':''}</div><p id="su"></p><div class="g">${Q.c.map((c,i)=>btn(c,`answer(${i},this)`)).join('')}</div><div id="fb"></div>`;if(q.s)say(q.s)}
+function answer(i,b){if(Q.lock)return;let q=Q.list[Q.i],v=Q.c[i];if(q.w){Q.pick.push(v);b.disabled=true;$('su').textContent=Q.pick.join(' ');if(Q.pick.length<q.w.length)return;v=Q.pick.join(' ')}
+Q.lock=1;let ok=v==q.a;if(ok)Q.n++;$('fb').innerHTML=`<div class="c">${ok?'✅ Benar':'❌ Salah. Jawaban: '+q.a}<br>${q.e}</div>`+btn('Lanjut','Q.i++;ask()','p w')}
+let F;
+function card(flip){let x=F[0];$('m').innerHTML=title('kartu')+(x?`<p>Sisa ${F.length} kartu</p><button class="w c" style="min-height:180px" onclick="card(${!flip})"><span class="h">${flip?x.a:x.h}</span><br><small>ketuk untuk membalik</small></button><div class="g">${btn('❌ Belum hafal',"F.push(F.shift());card()",'red')}${btn('✅ Sudah hafal',`S.known[F.shift().h]=1;save();card()`,'p')}</div>${sb(x.h)}`:'<div class="c">Semua kartu sudah hafal 🎉</div>'+btn('Ulang dari awal',"S.known={};save();go('kartu')",'w'))}
+function search(v){v=v.toLowerCase().trim();let r=ALL.filter(x=>x.h.includes(v)||x.a.toLowerCase().includes(v)||rom(x.h).includes(v));$('r').innerHTML=!v?'':r.slice(0,30).map(x=>item(x.h,x.a)).join('')||'<p>Tidak ditemukan. Coba kata yang lebih pendek.</p>'}
+const find=`<input placeholder="Cari: Indonesia, Hangul, romanisasi" oninput="search(this.value)"><div id="r"></div>`;
+function mic(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return $('mr').textContent='Mikrofon tidak didukung. Putar suara, tirukan, lalu rekam dengan perekam HP untuk dibandingkan.';let r=new R;r.lang='ko-KR';r.onresult=e=>$('mr').textContent='Terdengar: '+e.results[0][0].transcript+' (perkiraan browser, bukan nilai pelafalan)';r.onerror=()=>$('mr').textContent='Gagal. Periksa izin mikrofon dan internet.';$('mr').textContent='Silakan bicara...';r.start()}
+function pick(i){let x=ALL[i];$('d').innerHTML=item(x.h,x.a)+btn('🔁 Ulangi lambat',`let r=S.rate;S.rate=.5;say('${x.h}');S.rate=r`)+btn('🎤 Ucapkan','mic()')+'<p id="mr"></p>'}
+const V_={
+home(){let n=Object.keys(S.done).length,p=Math.round(n/TOTAL*100),l=S.page||'hangul';$('m').innerHTML=`<div class="c" style="text-align:center">${teacher('#1873b8')}${teacher('#d63447',1)}<h2>BELAJAR BAHASA KOREA</h2><progress class="w" max="100" value="${p}"></progress><p>${p}% · ${n} dari ${TOTAL} materi<br>Target hari ini: ${S.day[today()]||0}/${S.target}</p>${btn('▶ Lanjutkan: '+MENU[l],`go('${l}')`,'red w')}</div><div class="g">${Object.keys(MENU).slice(1).map(k=>btn(MENU[k],`go('${k}')`)).join('')}</div>`},
+hangul(){lessons('hangul',HG);$('m').innerHTML+=`<div class="c"><b>Gabungkan jadi suku kata</b><select id="a" onchange="build()">${opt(CH,0)}</select><select id="b" onchange="build()">${opt(VW,0)}</select><select id="f" onchange="build()">${opt(FN.map(x=>x||'tanpa batchim'),0)}</select><p class="h" id="o">가 = ga</p>${btn('🔊 Dengar',"say($('o').textContent[0])")}</div><div class="c"><b>Latihan membaca</b><p>Baca dulu, lalu ketuk untuk memeriksa.</p>${['나비','우유','바나나','한국','학교','감사합니다'].map(w=>btn(w,`this.textContent='${w} = ${rom(w)}';say('${w}')`)).join(' ')}</div>`},
+kamus(){lessons('kamus',KAT);$('m').insertAdjacentHTML('afterbegin',find)},
+dialog(){lessons('dialog',DLG)},kerja(){lessons('kerja',KERJA)},
+gram(){$('m').innerHTML=title('gram')+GR.map(([t,d,e],i)=>`<details class="c"><summary><b>${t}</b></summary><p>${d}</p>${P(e).map(x=>item(...x)).join('')}${mark('g'+i,t)}</details>`).join('')},
+quiz(){$('m').innerHTML=title('quiz')+'<div class="g">'+[['arti','Tebak arti'],['terjemah','Pilih terjemahan'],['huruf','Tebak Hangul'],['susun','Susun kalimat'],['cakap','Lengkapi percakapan'],['dengar','Mendengarkan']].map(([a,b])=>btn(b,`quiz('${a}')`)).join('')+`</div><div class="c">Ujian per bab<select onchange="if(this.value)quiz('arti',this.value)"><option value="">Pilih bab</option>${Object.keys(KAT).map(k=>`<option>${k}</option>`).join('')}</select></div><h3>Riwayat</h3>${S.hist.slice(0,20).join('<br>')||'Belum ada. Pilih satu kuis di atas.'}`},
+dengar(){$('m').innerHTML=title('dengar')+`<div class="c">Pilih kata<select onchange="pick(this.value)">${opt(ALL.map(x=>x.h+' : '+x.a),0)}</select>${voices().length?'':'<p><small>Suara Korea belum terdeteksi. Pasang lewat Setelan HP → Text-to-speech → bahasa Korea.</small></p>'}</div><div id="d"></div>`;pick(0)},
+kartu(){F=mix(ALL.filter(x=>!S.known[x.h]));card()},
+progres(){$('m').innerHTML=title('progres')+`<div class="c">Materi selesai: ${Object.keys(S.done).length}<br>Kartu hafal: ${Object.keys(S.known).length}<br>Favorit: ${Object.keys(S.fav).length}<br>Kuis dikerjakan: ${S.hist.length}</div><h3>Riwayat belajar</h3>${[...S.log,...S.hist].sort().reverse().slice(0,40).join('<br>')||'Belum ada.'}`},
+lain(){$('m').innerHTML=title('lain')+`<h3>Kamus cepat</h3>${find}<h3>Favorit</h3>${Object.entries(S.fav).map(x=>item(...x)).join('')||'Ketuk ☆ pada kosakata untuk menyimpannya.'}<div class="c">Target materi per hari<input type="number" min="1" value="${S.target}" onchange="S.target=+this.value||5;save()">Catatan pribadi<textarea rows="5" id="nt" oninput="S.note=this.value;save()"></textarea>Ukuran tulisan<select onchange="S.font=this.value;font();save()">${[14,16,18,21].map(x=>`<option ${x==S.font?'selected':''}>${x}</option>`).join('')}</select>Kecepatan suara<input type="range" min=".5" max="1.3" step=".1" value="${S.rate}" onchange="S.rate=this.value;save()">Suara Korea<select onchange="S.voice=this.value;save()">${voices().map(v=>`<option ${v.name==S.voice?'selected':''}>${v.name}</option>`).join('')||'<option>Bawaan</option>'}</select>${btn('🔊 Tes',"say('안녕하세요')")}</div><div class="c"><b>Panduan belajar</b><ol><li>Kuasai Hangul dulu, 5 huruf per hari.</li><li>Hafalkan salam dan angka.</li><li>Ucapkan dialog dengan suara keras.</li><li>Pelajari modul sektor kerja Anda, utamakan keselamatan.</li><li>Ulangi kartu dan kuis setiap hari.</li></ol><small>Romanisasi bersifat perkiraan. Ikuti suara Korea untuk pelafalan.</small></div>`;$('nt').value=S.note}};
+const font=()=>document.documentElement.style.setProperty('--f',S.font+'px');
+$('n').innerHTML=['home','hangul','kamus','quiz','kartu','lain'].map(k=>btn(MENU[k].replace(' ','<br>'),`go('${k}')`)).join('');
+font();go('home');
+</script></body></html>
