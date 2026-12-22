@@ -1,0 +1,66 @@
+name: Build APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+      KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Siapkan proyek Android
+        run: |
+          mkdir -p www
+          cp index.html manifest.json icon-192.png icon-512.png www/
+          npm init -y > /dev/null
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          echo '{"appId":"com.kirana.korea","appName":"Kirana Korea","webDir":"www"}' > capacitor.config.json
+          npx cap add android
+          sed -i -E "s/versionCode [0-9]+/versionCode $GITHUB_RUN_NUMBER/; s/versionName \"[^\"]*\"/versionName \"1.0.$GITHUB_RUN_NUMBER\"/" android/app/build.gradle
+      - name: Ikon aplikasi
+        continue-on-error: true
+        run: |
+          mkdir -p assets
+          convert icon-512.png -resize 1024x1024 assets/icon-only.png
+          convert icon-512.png -resize 620x620 -background none -gravity center -extent 1024x1024 assets/icon-foreground.png
+          npm i @capacitor/assets
+          npx capacitor-assets generate --android --iconBackgroundColor '#1873b8'
+      - name: Sinkron dan build
+        run: |
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          if [ -n "$KS_B64" ]; then ./gradlew assembleRelease; else echo "::warning::Keystore belum diisi. APK debug tidak bisa menimpa versi lama."; ./gradlew assembleDebug; fi
+      - name: Tanda tangani APK
+        run: |
+          if [ -n "$KS_B64" ]; then
+            BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+            echo "$KS_B64" | base64 -d > ks.jks
+            $BT/zipalign -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+            $BT/apksigner sign --ks ks.jks --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out kirana-korea.apk aligned.apk
+            rm ks.jks
+          else
+            cp android/app/build/outputs/apk/debug/app-debug.apk kirana-korea.apk
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kirana-korea-apk
+          path: kirana-korea.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: APK versi 1.0.${{ github.run_number }}
+          files: kirana-korea.apk
+          make_latest: true
